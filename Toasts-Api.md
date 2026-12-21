@@ -2,41 +2,31 @@
 
 Package: `net.mcreator.caesium.toast.ToastApi`
 
-The **Toasts API** lets you display and customize client-side toast notifications. Its appearance, duration, and sound behavior automatically respect the user's Caesium configuration.
+The **Toasts API** uses a `ToastApi.Builder` chain to configure titles, subtitles, icons, styles, durations, colors, sounds, and timer/progress bars.
 
-## Styles (`ToastApi.Style`)
+## Builder Methods
 
-Default style is configured via `CaesiumToastConfig.DEFAULT_STYLE` (default: `ToastApi.Style.ADVANCEMENT`).
+* **Text:** `title(String)` / `title(Component)`, `subtitle(String)` / `subtitle(Component)`
+* **Icons & Style:** `itemIcon(ItemStack)`, `textureIcon(String)`, `style(Style)`, `backgroundSprite(ResourceLocation)`
+* **Timing & Colors:** `duration(long)`, `colors(int titleColor, int subtitleColor)`
+* **Sound:** `sound(SoundEvent)`, `sound(SoundEvent, float volume, float pitch)`, `defaultSound()`
+* **Progress / Timer Bar:** `showTimerBar(int colorARGB)`, `progressBar(float progress, int colorARGB)`
 
-## Related Client Config Options (`[toasts]`)
+## Example Usage
 
-| Config Key | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `toastsEnabled` | Boolean | `true` | Master toggle for all toasts. |
-| `allowToastUpdates` | Boolean | `true` | Allows active toasts to update in place. |
-| `durationMultiplier` | Double | `1.0` | Scales toast duration (`0.25` – `5.0`). |
-| `minDurationMs` | Int | `500` | Minimum display time in milliseconds (`250` – `10000`). |
-| `maxDurationMs` | Int | `15000` | Maximum display time in milliseconds (`1000` – `60000`). |
-| `defaultStyle` | Enum | `ADVANCEMENT` | Default `ToastApi.Style`. |
-| `forceDefaultStyle` | Boolean | `false` | Overrides custom styles with `defaultStyle`. |
-| `showIcons` | Boolean | `true` | Displays toast icons. |
-| `showSubtitles` | Boolean | `true` | Displays toast subtitle text. |
-| `textShadow` | Boolean | `false` | Enables drop shadows on toast text. |
-| `overrideColors` | Boolean | `false` | Forces custom title and subtitle colors. |
-| `overrideTitleColor` | Hex Int | `0xFFFF55` | Custom RGB title color. |
-| `overrideSubtitleColor` | Hex Int | `0xFFFFFF` | Custom RGB subtitle color. |
-| `soundEnabled` | Boolean | `true` | Enables toast sound effects. |
-| `soundVolume` | Double | `1.0` | Sound volume (`0.0` – `2.0`). |
-| `soundPitchMultiplier` | Double | `1.0` | Sound pitch multiplier (`0.5` – `2.0`). |
-| `timerBarsEnabled` | Boolean | `true` | Draws a progress/timer bar on toasts. |
-| `overrideBarColor` | Boolean | `false` | Forces a custom timer bar color. |
-| `overrideBarColorArgb` | Hex Int | `0xFF55FF55` | Custom ARGB timer bar color. |
-| `barHeightPx` | Int | `2` | Timer bar height in pixels (`1` – `6`). |
-| `blockedToastIds` | List\<String\> | `[]` | List of toast IDs to suppress. |
+```java
+import net.mcreator.caesium.toast.ToastApi;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
-## Related Common & Server Options
-
-* **Common (`CaesiumCommonConfig`):** `LOG_TOAST_CALLS`, `ENABLE_TEST_KEYBIND` (Z keybind), `DEFAULT_API_DURATION_MS`.
-* **Server (`CaesiumServerConfig`):** `ALLOW_SERVER_TOASTS`, `ALLOW_CUSTOM_SOUNDS_FROM_API`, `ALLOW_TEXTURE_ICONS_FROM_API`, `MAX_SERVER_ALLOWED_DURATION_MS`.
-
-*Tip: Paste your `ToastApi.java` method signatures here whenever you're ready to document specific calls and code examples.*
+// Example: Toast with an item icon, custom duration, sound, and timer bar
+new ToastApi.Builder()
+        .title("Quest Complete")
+        .subtitle("Returned to base")
+        .itemIcon(new ItemStack(Items.EMERALD))
+        .style(ToastApi.Style.ADVANCEMENT)
+        .duration(4000L)
+        .colors(0xFFFF55, 0xE8ECEF)
+        .sound(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, 0.8f, 1.0f)
+        .showTimerBar(0xFF55FF55);
