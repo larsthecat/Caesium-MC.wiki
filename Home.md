@@ -6,8 +6,8 @@ Welcome to the official documentation for **Caesium**, a Minecraft **1.21.1 (Neo
 
 * [[Getting Started|Getting-Started]] — Installation, opening the config screen, and basic setup.
 * [[Toasts API|Toasts-API]] — Creating and customizing styled toasts via `ToastApi`.
-* [[Banners API|Banners-API]] — Displaying positioned on-screen banners via `BannerApi`.
-* [[Screen Text API|Screen-Text-API]] — Rendering anchored headings and body text via `ScreenTextApi`.
+* [[Banners API|Banner-API]] — Displaying positioned on-screen banners via `BannerApi`.
+* [[Screen Text API|HUD-API]] — Rendering anchored headings and body text via `ScreenTextApi`.
 * [[Configuration|Configuration]] — Overview of Client, Common, Server, and Mega settings.
 
 ## Quick Overview
