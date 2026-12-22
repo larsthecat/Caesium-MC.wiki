@@ -16,7 +16,7 @@ Putting Caesium in `run/mods/` only loads it at **runtime** when Minecraft launc
 
 ```gradle
 dependencies {
-    implementation files('libs/caesium-1.0.0.jar')
+    implementation files('libs/caesium-v.v.v-neoforge-1.21.1.jar')
 }
 ```
 
@@ -31,7 +31,7 @@ MCreator's file tree won't always let you create `libs/` inside the UI, and its 
 
 ```gradle
 dependencies {
-    implementation files('run/mods/caesium-1.0.0.jar')
+    implementation files('caesium-v.v.v-neoforge-1.21.1')
 }
 
 apply from: 'mcreator.gradle'
@@ -39,7 +39,7 @@ apply from: 'mcreator.gradle'
 
 3. Save and run a build/compile in MCreator.
 
-> Replace `caesium-1.0.0.jar` with your exact `.jar` filename. Do **not** add `jarJar` if players should download Caesium separately.
+> Replace `caesium-v.v.v-neoforge-1.21.1` with your exact `.jar` filename. Do **not** add `jarJar` if players should download Caesium separately.
 
 ---
 
