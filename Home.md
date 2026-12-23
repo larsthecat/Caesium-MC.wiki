@@ -10,7 +10,7 @@ Welcome to the official documentation for **Caesium**, a Minecraft **1.21.1 (Neo
 * [[Screen Text API|HUD-API]] — Rendering anchored headings and body text via `ScreenTextApi`.
 * [[Configuration|Configuration]] — Overview of Client, Common, Server, and Mega settings.
 * [[Event API|Event-API]] — Viewing and canceling events.
-* [[Q&A|Q&A]] — Overview of Client, Common, Server, and Mega settings.
+* [[Q&A|Q&A]] — Questions and answers.
 
 ## Quick Overview
 
