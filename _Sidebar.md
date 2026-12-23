@@ -8,6 +8,7 @@
 * [[Toasts API|Toasts-API]]
 * [[Banners API|Banner-API]]
 * [[Screen Text API|HUD-API]]
+* [[Event API|Event-Api]]
 
 **Reference**
 * [[Configuration|Configuration]]
